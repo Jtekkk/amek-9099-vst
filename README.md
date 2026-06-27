@@ -130,7 +130,10 @@ level where it should, every dynamics stage engages, true bypass is bit-exact,
 TMT genuinely decorrelates the two sides, plugin state round-trips, and the path
 stays finite when everything is driven hard and oversampled. GitHub Actions
 builds on Linux / macOS / Windows, runs the smoke tests, validates the VST3 with
-**pluginval** (strictness 10) and uploads the plugin and measurement plots.
+**pluginval** (strictness 10) and uploads the plugin and measurement plots. On
+Windows it also packages a branded **NSIS installer** (`installer/Amek9099.nsi`)
+that drops the VST3 into the shared VST3 folder and registers an Add/Remove
+Programs entry, with the standalone app as an optional component.
 
 ## Project layout
 

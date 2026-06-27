@@ -7,3 +7,4 @@ Builds/
 JuceLibraryCode/
 measurements/*.csv
 measurements/*.svg
+installer/*.exe
