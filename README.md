@@ -133,7 +133,8 @@ builds on Linux / macOS / Windows, runs the smoke tests, validates the VST3 with
 **pluginval** (strictness 10) and uploads the plugin and measurement plots. On
 Windows it also packages a branded **NSIS installer** (`installer/Amek9099.nsi`)
 that drops the VST3 into the shared VST3 folder and registers an Add/Remove
-Programs entry, with the standalone app as an optional component.
+Programs entry, with the standalone app as an optional component and a looping
+TEAL soundtrack playing while the wizard is open.
 
 ## Project layout
 

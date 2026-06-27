@@ -49,6 +49,9 @@ VIAddVersionKey "LegalCopyright" "(c) ${COMPANY}"
 !define MUI_WELCOMEPAGE_TEXT "This installs the Tekk Engineering AMEK 9099 console channel strip (VST3, with an optional standalone app) from Tekk Engineering Audio Labs.$\r$\n$\r$\nPlease close your DAW before continuing."
 !define MUI_FINISHPAGE_TEXT "The AMEK 9099 is installed to your VST3 folder. Rescan plugins in your DAW to find it."
 
+; start the TEAL soundtrack from MUI's GUI-init callback (MUI owns .onGUIInit)
+!define MUI_CUSTOMFUNCTION_GUIINIT StartSoundtrack
+
 ;-------------------------------------------------------------- pages
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "LICENSE.txt"
@@ -60,6 +63,21 @@ VIAddVersionKey "LegalCopyright" "(c) ${COMPANY}"
 !insertmacro MUI_UNPAGE_INSTFILES
 
 !insertmacro MUI_LANGUAGE "English"
+
+;-------------------------------------------------------------- soundtrack
+; Play the TEAL track in the background, looping, for as long as the wizard is
+; open. PlaySound with SND_ASYNC|SND_LOOP|SND_FILENAME (0x20009) streams and
+; loops the WAV; PlaySound(NULL) stops it. MUI owns .onGUIInit, so the start is
+; registered as its custom callback (define above); .onGUIEnd is free for us.
+Function StartSoundtrack
+  InitPluginsDir
+  File "/oname=$PLUGINSDIR\teal.wav" "assets\teal_soundtrack.wav"
+  System::Call 'winmm::PlaySoundW(t "$PLUGINSDIR\teal.wav", p 0, i 0x20009)'
+FunctionEnd
+
+Function .onGUIEnd
+  System::Call 'winmm::PlaySoundW(p 0, p 0, i 0)'
+FunctionEnd
 
 ;-------------------------------------------------------------- sections
 Section "AMEK 9099 Plugin (VST3)" SecVST3
