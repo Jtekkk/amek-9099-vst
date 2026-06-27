@@ -78,6 +78,17 @@ jobs:
           path: dist/VST3/
           if-no-files-found: error
 
+      # Transcode the repo's OGG soundtrack to MP3 (Windows decodes MP3 natively
+      # via MCI; OGG has no stock system codec) for the installer to loop.
+      - name: Transcode installer soundtrack
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install ffmpeg -y --no-progress
+          ffmpeg -y -i installer/assets/teal_soundtrack.ogg `
+            -codec:a libmp3lame -b:a 160k installer/assets/teal_soundtrack.mp3
+          if ($LASTEXITCODE -ne 0) { throw "ffmpeg transcode failed ($LASTEXITCODE)" }
+
       # Branded NSIS installer (bundles the VST3 + optional standalone app)
       - name: Build Windows installer
         if: runner.os == 'Windows'

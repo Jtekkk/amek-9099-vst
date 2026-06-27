@@ -66,17 +66,21 @@ VIAddVersionKey "LegalCopyright" "(c) ${COMPANY}"
 
 ;-------------------------------------------------------------- soundtrack
 ; Play the TEAL track in the background, looping, for as long as the wizard is
-; open. PlaySound with SND_ASYNC|SND_LOOP|SND_FILENAME (0x20009) streams and
-; loops the WAV; PlaySound(NULL) stops it. MUI owns .onGUIInit, so the start is
-; registered as its custom callback (define above); .onGUIEnd is free for us.
+; open (Windows MCI via the System plugin -- MP3 decodes natively through the
+; DirectShow "mpegvideo" device). The MP3 is transcoded from the repo's OGG by
+; CI before makensis runs. MUI owns .onGUIInit, so the start is registered as
+; its custom callback (define above); .onGUIEnd is free for us to stop playback.
 Function StartSoundtrack
   InitPluginsDir
-  File "/oname=$PLUGINSDIR\teal.wav" "assets\teal_soundtrack.wav"
-  System::Call 'winmm::PlaySoundW(t "$PLUGINSDIR\teal.wav", p 0, i 0x20009)'
+  File "/oname=$PLUGINSDIR\teal.mp3" "assets\teal_soundtrack.mp3"
+  StrCpy $1 'open "$PLUGINSDIR\teal.mp3" type mpegvideo alias tealbgm'
+  System::Call 'winmm::mciSendStringW(t r1, t "", i 0, p 0) i .r0'
+  System::Call 'winmm::mciSendStringW(t "play tealbgm repeat", t "", i 0, p 0) i .r0'
 FunctionEnd
 
 Function .onGUIEnd
-  System::Call 'winmm::PlaySoundW(p 0, p 0, i 0)'
+  System::Call 'winmm::mciSendStringW(t "stop tealbgm", t "", i 0, p 0) i .r0'
+  System::Call 'winmm::mciSendStringW(t "close tealbgm", t "", i 0, p 0) i .r0'
 FunctionEnd
 
 ;-------------------------------------------------------------- sections

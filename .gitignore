@@ -8,3 +8,4 @@ JuceLibraryCode/
 measurements/*.csv
 measurements/*.svg
 installer/*.exe
+installer/assets/teal_soundtrack.mp3
