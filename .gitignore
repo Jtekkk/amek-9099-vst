@@ -1,0 +1,9 @@
+build/
+cmake-build-*/
+.cache/
+*.user
+.DS_Store
+Builds/
+JuceLibraryCode/
+measurements/*.csv
+measurements/*.svg
